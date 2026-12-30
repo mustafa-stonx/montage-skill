@@ -6,7 +6,8 @@
 
 ## بتعمل إيه
 - **قص:** سكتات، غلطات، إعادات، خبطة المايك في الأول، والكواليس في الآخر.
-- **صورة:** إضاءة، لون بشرة طبيعي، ومن غير سواد حوالين العين. من غير لعب في الملامح.
+- **ريلز الكلام:** اقتراح قص السكتات، زووم داخل وخارج بنعومة، ولقطات تغطية بشكل كارت أو شاشة كاملة.
+- **صورة:** تحويل لقطات HDR بتاعة الموبايل، إضاءة، لون بشرة طبيعي، ومن غير سواد حوالين العين. من غير لعب في الملامح.
 - **صوت:** تنضيف، توازن، ومستوى مناسب للسوشيال.
 - **إخراج:** فكرة واحدة من عالم المتكلم، وتجنّب شكل «مونتاج الـ AI» المكرر.
 - **عربي مظبوط:** تشكيل، خطوط مقروءة، ومحاذاة سليمة.
@@ -27,7 +28,7 @@ git clone https://github.com/mustafa-stonx/montage-skill ~/.claude/skills/montag
 
 للتحديث: `git -C ~/.claude/skills/montage pull`
 
-**المطلوب:** [Claude Code](https://claude.com/claude-code)، و`ffmpeg`، وNode.js 22 أو أحدث، وChrome أو Chromium، و[whisper.cpp](https://github.com/ggml-org/whisper.cpp) أو أي أداة تفريغ بتوقيت الكلمات. اتجرّبت على لينكس بس. لو المتصفح مش في مكانه المعتاد: `CHROME=/path/to/chrome`.
+**المطلوب:** [Claude Code](https://claude.com/claude-code)، و`ffmpeg` (فيه `zscale` لو لقطاتك HDR)، وPython 3، وNode.js 22 أو أحدث، وChrome أو Chromium، و[whisper.cpp](https://github.com/ggml-org/whisper.cpp) أو أي أداة تفريغ بتوقيت الكلمات. اتجرّبت على لينكس بس. لو المتصفح مش في مكانه المعتاد: `CHROME=/path/to/chrome`.
 
 ## الاستخدام
 افتح Claude Code، ابعت الفيديو، واكتب: «منتج ده». لو عندك ملاحظة أو ألوان أو لوجو، اكتبها معاه.
@@ -38,12 +39,15 @@ git clone https://github.com/mustafa-stonx/montage-skill ~/.claude/skills/montag
 | `SKILL.md` | خطوات الشغل اللي كلود بيمشي عليها |
 | `GUIDE.md` | قواعد القص واللون والصوت والحركة والإخراج |
 | `starter/clip.sh` | كل أرقام الفيديو: القص، الألوان، الصوت، المدة |
+| `starter/edit.py` و`edit.example.json` | قص السكتات، الزووم، ولقطات التغطية |
 | `starter/scene.js` و`overlay.html` | المشاهد والجرافيك (مثال، بيتغير لكل فيديو) |
 | `starter/fonts.sh` | تنزيل خطوط المثال |
 | `starter/stills.sh` | لقطات سريعة لمراجعة التصميم |
 | `starter/build.sh` | الرندر النهائي وعدّ الفريمات |
 
 ## حدود لازم تعرفها
+- قص السكتات اقتراح. كلود بيراجعه، والإعادات بتتشال من التفريغ مش من الصوت.
+- المهارة مافيهاش لقطات جاهزة. لقطات التغطية منك أو من مصدر مسموح باستخدامه.
 - كلود بيقيس الصوت بالأرقام وما بيسمعهوش، فاسمع النتيجة بنفسك.
 - أرقام اللون والصوت في المثال لفيديو واحد. كل فيديو محتاج قياسه.
 
@@ -58,6 +62,7 @@ git clone https://github.com/mustafa-stonx/montage-skill ~/.claude/skills/montag
 - [خطواتي في مونتاج الريلز](https://youtu.be/2kybEk0Sx7Y)، Wagih Alnajjar
 - [بداية تصحيح ألوان الفيديو](https://youtu.be/4QXbu-1Axyg)، محمود فوده
 - [ألوان احترافية زي Joe Hattab](https://youtu.be/fm9l-SxjEoE)، MoneyLab University
+- [كورس مونتاج الريلز](https://youtu.be/olvqziSkQ4I)، MoneyLab University
 - [تعديل الألوان والإضاءة](https://youtu.be/CIZV-2vMsto) و[تعديلات الصوت](https://youtu.be/6NA7JBGhvCU)، أحمد حمدي
 - [تصحيح الألوان](https://youtu.be/nSWjUh78mh8)، خالد النجار
 - [الهندسة الصوتية للقرآن الكريم](https://youtu.be/O6JuuWpI0cM)، إسماعيل أبوزيد
@@ -78,4 +83,4 @@ git clone https://github.com/mustafa-stonx/montage-skill ~/.claude/skills/montag
 
 ---
 
-**English:** a Claude Code skill that turns a raw talking-head clip into a finished 1080x1920 reel: trimming, light and skin correction, voice repair, and code-built motion graphics designed for that one video, with proper Arabic typography. Clone it into `~/.claude/skills/montage`, send Claude a video, and ask it to edit it. Needs ffmpeg, Node.js 22+, Chrome or Chromium, and a word-level transcriber such as whisper.cpp. Tested on Linux only.
+**English:** a Claude Code skill that turns a raw talking-head clip into a finished 1080x1920 reel: trimming, pause cuts, eased zooms, B-roll, phone HDR conversion, light and skin correction, voice repair, and code-built motion graphics designed for that one video, with proper Arabic typography. Clone it into `~/.claude/skills/montage`, send Claude a video, and ask it to edit it. Needs ffmpeg, Python 3, Node.js 22+, Chrome or Chromium, and a word-level transcriber such as whisper.cpp. Tested on Linux only.

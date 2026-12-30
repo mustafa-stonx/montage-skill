@@ -1,0 +1,12 @@
+{
+ "src": "original.mp4",
+ "segments": [[0.4, 6.2], [6.9, 14.5]],
+ "zooms": [
+  {"start": 0, "end": 4, "from": 1, "to": 1.1},
+  {"start": 7, "end": 12, "from": 1.1, "to": 1, "hold": 13}
+ ],
+ "broll": [
+  {"file": "city.mp4", "from": 2, "at": 4, "dur": 3, "style": "card"},
+  {"file": "document.png", "at": 9, "dur": 2.5, "style": "full"}
+ ]
+}

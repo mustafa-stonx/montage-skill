@@ -7,3 +7,5 @@ overlay.mkv
 frames/
 fonts/
 test*.png
+__pycache__/
+*.mkv
