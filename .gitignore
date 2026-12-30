@@ -1,0 +1,9 @@
+base.mp4
+final.mp4
+original.*
+overlay.mkv
+*.wav
+*.mp4
+frames/
+fonts/
+test*.png
