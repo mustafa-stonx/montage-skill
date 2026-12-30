@@ -28,7 +28,11 @@ def f(t):
 def suggest(src, gap=0.35, before=0.08, after=0.14):
     dur = float(probe(src, 'format=duration')[0])
     log = run('ffmpeg', '-hide_banner', '-nostats', '-i', src, '-vn', '-af', 'highpass=f=100,volumedetect', '-f', 'null', '-').stderr
-    level = float(re.search(r'mean_volume: (-?[\d.]+)', log)[1]) - 14
+    mean = float(re.search(r'mean_volume: (-?[\d.]+)', log)[1])
+    log = run('ffmpeg', '-hide_banner', '-nostats', '-i', src, '-vn', '-af', 'highpass=f=100,aresample=16000,asetnsamples=1600,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-', '-f', 'null', '-').stdout
+    rms = sorted(float(x) for x in re.findall(r'RMS_level=(-?[\d.]+)', log)) or [mean - 26]
+    floor = rms[len(rms) // 20]                                # quietest 5% = the room
+    level = min(mean - 14, max(mean - 28, floor + 12))         # low enough to keep soft word endings
     log = run('ffmpeg', '-hide_banner', '-nostats', '-i', src, '-vn', '-af', f'highpass=f=100,silencedetect=n={level}dB:d={gap}', '-f', 'null', '-').stderr
     starts = [max(0, float(x)) for x in re.findall(r'silence_start: (-?[\d.]+)', log)]
     ends = [float(x) for x in re.findall(r'silence_end: (-?[\d.]+)', log)] + [dur]
